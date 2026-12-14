@@ -11,6 +11,15 @@ window.adsbygoogle = window.adsbygoogle || [];
 window.adBreak = window.adConfig = function (o) { window.adsbygoogle.push(o); };
 window.adConfig({ preloadAdBreaks: 'on', sound: 'on' });
 </script>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0d0a12">
+<script>
+// inside the Android app (opened with ?app=1) no AdSense ad breaks are shown
+if (/[?&]app=1/.test(location.search)) { try { sessionStorage.setItem('app', '1') } catch (e) {} window.adBreak = null; }
+try { if (sessionStorage.getItem('app')) window.adBreak = null } catch (e) {}
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
 </head>
 <body>
 <title>Ash Warrior</title>
